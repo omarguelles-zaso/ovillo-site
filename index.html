@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ovillo · Timelines</title>
+<meta name="description" content="Ovillo is a timeline app for the Mac: history, a life, a family or a company, kept in files on your own computer.">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><picture><source srcset="logo-mark-dark.png" media="(prefers-color-scheme: dark)"><img src="logo-mark.png" alt=""></picture>Ovillo</a>
+  <nav aria-label="Site"><a href="index.html" aria-current="page">Home</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Timelines for history, a life, a family or a company.</h1>
+    <p class="lede">Ovillo puts people, events, places and books on one timeline you can read, map and share. Each timeline is a file on your own Mac.</p>
+    <span class="status">Coming soon to the Mac App Store · iPad later</span>
+  </div>
+  <svg viewBox="0 0 640 340" role="img" aria-label="A ball of yarn whose thread unwinds into three lanes of events">
+    <defs>
+      <clipPath id="ball"><circle cx="120" cy="170" r="92"/></clipPath>
+      <radialGradient id="shade" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></radialGradient>
+      <circle id="knot" r="7" fill="var(--thread)"/>
+      <circle id="knot-s" r="5" fill="var(--wool)"/>
+    </defs>
+    <ellipse cx="124" cy="272" rx="78" ry="10" fill="var(--line)"/>
+    <circle cx="120" cy="170" r="92" fill="var(--wool)"/>
+    <g clip-path="url(#ball)" fill="none" stroke="var(--wool-2)" stroke-width="5" stroke-linecap="round" opacity=".9">
+      <ellipse cx="120" cy="170" rx="104" ry="34" transform="rotate(-35 120 170)"/>
+      <ellipse cx="120" cy="170" rx="104" ry="62" transform="rotate(-35 120 170)"/>
+      <ellipse cx="120" cy="170" rx="34" ry="104" transform="rotate(22 120 170)"/>
+      <ellipse cx="120" cy="170" rx="66" ry="104" transform="rotate(22 120 170)"/>
+    </g>
+    <circle cx="120" cy="170" r="92" fill="url(#shade)"/>
+    <g fill="none" stroke-linecap="round">
+      <path d="M202 206 C240 232 262 236 300 236 L624 236" stroke="var(--line)" stroke-width="3"/>
+      <path d="M300 236 C330 236 340 170 370 170 L624 170" stroke="var(--line)" stroke-width="3"/>
+      <path d="M300 236 C330 236 340 104 370 104 L624 104" stroke="var(--line)" stroke-width="3"/>
+      <path class="thread" d="M202 206 C240 232 262 236 300 236 C330 236 340 170 370 170 L624 170" stroke="var(--thread)" stroke-width="4"/>
+    </g>
+    <use href="#knot" x="404" y="170"/><use href="#knot" x="486" y="170"/><use href="#knot" x="590" y="170"/>
+    <use href="#knot-s" x="420" y="104"/><use href="#knot-s" x="530" y="104"/>
+    <use href="#knot-s" x="350" y="236"/><use href="#knot-s" x="452" y="236"/><use href="#knot-s" x="560" y="236"/>
+    <rect x="404" y="98" width="96" height="12" rx="6" fill="var(--wool-2)" opacity=".7"/>
+    <rect x="500" y="230" width="90" height="12" rx="6" fill="var(--wool-2)" opacity=".7"/>
+  </svg>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2 style="margin-top:0">What it does</h2>
+  <div class="feats">
+    <div><h3>Lanes</h3><p>Rows for whoever held an office (popes, presidents, kings, CEOs), with the gaps between them shown as vacancies.</p></div>
+    <div><h3>Maps</h3><p>Places and trips on a street map, or on satellite pictures if you add your own Esri key.</p></div>
+    <div><h3>Books beside the story</h3><p>Read EPUB books and PDFs right next to the entries they belong to.</p></div>
+    <div><h3>Read aloud</h3><p>Have entries read to you in English or Spanish. You can download natural voices once, and after that they work offline.</p></div>
+    <div><h3>Versions</h3><p>Save a version before a big change, and go back to it whenever you want.</p></div>
+    <div><h3>Share a copy</h3><p>Send one file by email or AirDrop. You choose what to leave out, such as addresses.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap read">
+  <h2>Your timelines stay yours</h2>
+  <p>There are no accounts and no server of ours. Each timeline is a <code>.tmln</code> file on your Mac, and Ovillo goes online only when you use something that needs it, such as a map. The <a href="privacy.html">privacy policy</a> lists every case.</p>
+  <h2>Coming after launch</h2>
+  <p class="coming"><strong>Family history.</strong> A timeline for your family: its people and generations, the places they lived, and the stories passed down.</p>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span>© 2026 Omar Arguelles</span>
+  <span><a href="support.html">Support</a> · <a href="privacy.html">Privacy</a></span>
+</div></footer>
+</body>
+</html>
