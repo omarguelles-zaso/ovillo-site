@@ -13,7 +13,7 @@ HERE = pathlib.Path(__file__).parent
 
 LANG = "en"
 NAV = [("/features", "Features"), ("/uses", "Uses"), ("/learn", "Learn"), ("/support", "Support")]
-FOOT = [("/features", "Features"), ("/uses", "Uses"), ("/learn", "Learn"), ("/support", "Support"), ("/privacy", "Privacy")]
+FOOT = [("/about", "About"), ("/features", "Features"), ("/uses", "Uses"), ("/learn", "Learn"), ("/support", "Support"), ("/privacy", "Privacy")]
 T = {"skip": "Skip to content", "made": "is made by one person.", "other": "Español", "other_lang": "es"}
 
 # The same page in each language: English path → Spanish path
@@ -25,6 +25,7 @@ ALT = {"/index": "/es", "/features": "/es/funciones", "/uses": "/es/usos",
        "/learn/who-lived-at-the-same-time": "/es/aprender/quien-vivio-al-mismo-tiempo",
        "/learn/age-of-exploration-timeline": "/es/aprender/linea-de-tiempo-era-de-los-descubrimientos",
        "/learn/timeline-of-a-life": "/es/aprender/linea-de-tiempo-de-una-vida",
+       "/about": "/es/acerca",
        "/support": "/es/soporte", "/privacy": "/es/privacidad", "/404": None}
 ALT_BACK = {v: k for k, v in ALT.items() if v}
 
@@ -538,6 +539,24 @@ guide("/learn/timeline-of-a-life", f"How to make a timeline of a person's life (
 <h2>In {APP}</h2>
 <p>New Timeline offers a template for a life. Each person's entry holds their life, their offices and their milestones, and a study can gather the people around them. For your own family, see what's planned for <a href="/uses/family-history">family history</a>.</p>
 """, [("Joseph Priestley's Chart of Biography, an early timeline of lives (University of Oregon)", "https://pages.uoregon.edu/infographics/dev/timelineV2/pages/chartofBiography.html")])
+
+# ───────────── About (Omar's own words, December 29, 2026) ─────────────
+about = f"""
+<section class="page"><div class="wrap read">
+  <h1>About {APP}</h1>
+  <p class="lede">{APP} is a timeline tool for studying and understanding history.</p>
+  <p>See what was happening in different places at the same moment. {APP}'s synchronological view sets parallel histories side by side, so connections that are easy to miss in a book become visible.</p>
+  <div style="margin:22px 0">{fig(streams_svg(), "Illustration: Christianity and Rome, side by side from 300 to 480", wide=True)}</div>
+  <p>Every entry can hold the full story: detailed text, photos, videos, books, PDFs, and links to related entries. When you want to go deeper, optional <a href="/features#studies">studies</a> add visual detail for research and analysis.</p>
+  <p>{APP} is made for history enthusiasts, students, academics, and researchers. It also suits other work that depends on chronology, from organizing the events and documents of a legal case to keeping a screenplay's story straight.</p>
+  <h2>Who makes it</h2>
+  <p>{APP} is made by one person, Omar Arguelles. Write to <a href="mailto:{EMAIL}">{EMAIL}</a> with questions, problems or ideas, in English or Spanish.</p>
+  <p><a href="/features">See the features</a> · <a href="/learn">Read the guides</a></p>
+</div></section>
+"""
+urls.append(page("/about", f"About · {APP}, a timeline tool for studying and understanding history",
+                 f"{APP} is a timeline tool for studying and understanding history: parallel histories side by side, entries that hold the full story, and studies for research. Made for history enthusiasts, students, academics and researchers.",
+                 about, ld=[SOFTWARE]))
 
 # ───────────── Support ─────────────
 support = f"""

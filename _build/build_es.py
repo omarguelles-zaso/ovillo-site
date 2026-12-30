@@ -10,7 +10,7 @@ HERE = pathlib.Path(__file__).parent
 
 LANG = "es"
 NAV = [("/es/funciones", "Funciones"), ("/es/usos", "Usos"), ("/es/aprender", "Aprender"), ("/es/soporte", "Soporte")]
-FOOT = [("/es/funciones", "Funciones"), ("/es/usos", "Usos"), ("/es/aprender", "Aprender"), ("/es/soporte", "Soporte"), ("/es/privacidad", "Privacidad")]
+FOOT = [("/es/acerca", "Acerca de"), ("/es/funciones", "Funciones"), ("/es/usos", "Usos"), ("/es/aprender", "Aprender"), ("/es/soporte", "Soporte"), ("/es/privacidad", "Privacidad")]
 T = {"skip": "Ir al contenido", "made": "lo hace una sola persona.", "other": "English", "other_lang": "en"}
 L.update({"aria": "Ilustración de dos Story Streams, el cristianismo y Roma, en una misma escala de tiempo del año 300 al 480: los papas y los emperadores como líneas de sucesión, los escritores como barras, y tres concilios como eventos clave que cruzan ambos",
           "Christianity": "Cristianismo", "Rome": "Roma", "Popes": "Papas", "Emperors": "Emperadores",
@@ -370,6 +370,25 @@ guide("/es/aprender/linea-de-tiempo-de-una-vida", f"Cómo hacer la línea de tie
 <h2>En {APP}</h2>
 <p>New Timeline ofrece una plantilla para una vida. La entrada de cada persona guarda su vida, sus cargos y sus hitos, y un estudio puede reunir a la gente a su alrededor. Para tu propia familia, mira lo que viene en <a href="/es/usos/historia-familiar">historia familiar</a>.</p>
 """, [("Joseph Priestley's Chart of Biography, una de las primeras líneas de tiempo de vidas (University of Oregon)", "https://pages.uoregon.edu/infographics/dev/timelineV2/pages/chartofBiography.html")])
+
+# ───────────── Acerca de (traducción del texto de Omar) ─────────────
+about = f"""
+<section class="page"><div class="wrap read">
+  <h1>Acerca de {APP}</h1>
+  <p class="lede">{APP} es una herramienta de líneas de tiempo para estudiar y entender la historia.</p>
+  <p>Mira lo que pasaba en distintos lugares en el mismo momento. La vista sincronológica de {APP} pone historias paralelas lado a lado, y así se ven conexiones que en un libro es fácil pasar por alto.</p>
+  <div style="margin:22px 0">{fig(streams_svg(), "Ilustración: el cristianismo y Roma, lado a lado del 300 al 480", wide=True)}</div>
+  <p>Cada entrada puede guardar la historia completa: texto detallado, fotos, videos, libros, PDF y vínculos a otras entradas. Cuando quieras profundizar, los <a href="/es/funciones#studies">estudios</a> opcionales agregan detalle visual para la investigación y el análisis.</p>
+  <p>{APP} está hecho para aficionados a la historia, estudiantes, académicos e investigadores. También sirve para otros trabajos que dependen de la cronología, desde ordenar los hechos y documentos de un caso legal hasta mantener en orden la historia de un guion.</p>
+  <h2>Quién lo hace</h2>
+  <p>{APP} lo hace una sola persona, Omar Arguelles. Escribe a <a href="mailto:{EMAIL}">{EMAIL}</a> con preguntas, problemas o ideas, en español o en inglés.</p>
+  {EN_NOTE}
+  <p><a href="/es/funciones">Ver las funciones</a> · <a href="/es/aprender">Leer las guías</a></p>
+</div></section>
+"""
+urls.append(page("/es/acerca", f"Acerca de · {APP}, una herramienta de líneas de tiempo para estudiar la historia",
+                 f"{APP} es una herramienta de líneas de tiempo para estudiar y entender la historia: historias paralelas lado a lado, entradas que guardan la historia completa y estudios para la investigación.",
+                 about, ld=[SOFTWARE]))
 
 # ───────────── Soporte ─────────────
 support = f"""
