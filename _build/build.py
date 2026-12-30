@@ -54,6 +54,7 @@ def page(path, title, desc, body, current=None, ld=None, og_type="website"):
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{canon}">
+{'<meta name="msvalidate.01" content="4A548C636B4D1A794315865E34C76973">' if path == "/index" else ""}
 {alts}
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="{APP}">
