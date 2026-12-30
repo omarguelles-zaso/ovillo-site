@@ -11,22 +11,53 @@ TODAY = "2026-12-29"
 OUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "out")
 HERE = pathlib.Path(__file__).parent
 
+LANG = "en"
 NAV = [("/features", "Features"), ("/uses", "Uses"), ("/learn", "Learn"), ("/support", "Support")]
+FOOT = [("/features", "Features"), ("/uses", "Uses"), ("/learn", "Learn"), ("/support", "Support"), ("/privacy", "Privacy")]
+T = {"skip": "Skip to content", "made": "is made by one person.", "other": "Español", "other_lang": "es"}
+
+# The same page in each language: English path → Spanish path
+ALT = {"/index": "/es", "/features": "/es/funciones", "/uses": "/es/usos",
+       "/uses/church-history": "/es/usos/historia-de-la-iglesia", "/uses/world-history": "/es/usos/historia-universal",
+       "/uses/teaching": "/es/usos/ensenanza", "/uses/family-history": "/es/usos/historia-familiar",
+       "/learn": "/es/aprender", "/learn/synchronological-chart": "/es/aprender/cuadro-sincronologico",
+       "/learn/church-history-timeline": "/es/aprender/linea-de-tiempo-historia-de-la-iglesia",
+       "/learn/who-lived-at-the-same-time": "/es/aprender/quien-vivio-al-mismo-tiempo",
+       "/support": "/es/soporte", "/privacy": "/es/privacidad", "/404": None}
+ALT_BACK = {v: k for k, v in ALT.items() if v}
+
+def url_of(path):
+    if path == "/index": return SITE + "/"
+    if path == "/es": return SITE + "/es/"
+    return SITE + path
 
 def page(path, title, desc, body, current=None, ld=None, og_type="website"):
-    canon = SITE + ("/" if path == "/index" else path)
+    canon = url_of(path)
+    en = path if LANG == "en" else ALT_BACK.get(path)
+    es = ALT.get(path) if LANG == "en" else path
+    alts = ""
+    if en and es:
+        alts = (f'<link rel="alternate" hreflang="en" href="{url_of(en)}">\n'
+                f'<link rel="alternate" hreflang="es" href="{url_of(es)}">\n'
+                f'<link rel="alternate" hreflang="x-default" href="{url_of(en)}">')
+    other = es if LANG == "en" else en
+    other_link = f'<a href="{url_of(other).replace(SITE, "")}" hreflang="{T["other_lang"]}" lang="{T["other_lang"]}">{T["other"]}</a>' if other else ""
+    home = "/" if LANG == "en" else "/es/"
     nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{t}</a>' for h, t in NAV)
+    foot = "".join(f'<a href="{h}">{t}</a>' for h, t in FOOT) + other_link
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
     doc = f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="{LANG}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{canon}">
+{alts}
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="{APP}">
+<meta property="og:locale" content="{"en_US" if LANG == "en" else "es_419"}">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{canon}">
@@ -38,25 +69,24 @@ def page(path, title, desc, body, current=None, ld=None, og_type="website"):
 {lds}
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">{T["skip"]}</a>
 <header class="top"><div class="wrap">
-  <a class="brand" href="/"><picture><source srcset="/logo-mark-dark.png" media="(prefers-color-scheme: dark)"><img src="/logo-mark.png" alt=""></picture>{APP}</a>
+  <a class="brand" href="{home}"><picture><source srcset="/logo-mark-dark.png" media="(prefers-color-scheme: dark)"><img src="/logo-mark.png" alt=""></picture>{APP}</a>
   <nav aria-label="Site">{nav}</nav>
 </div></header>
 <main id="main">
 {body}
 </main>
 <footer class="foot"><div class="wrap">
-  <span>© 2026 Omar Arguelles · {APP} is made by one person.</span>
-  <nav aria-label="Footer"><a href="/features">Features</a><a href="/uses">Uses</a><a href="/learn">Learn</a><a href="/support">Support</a><a href="/privacy">Privacy</a></nav>
+  <span>© 2026 Omar Arguelles · {APP} {T["made"]}</span>
+  <nav aria-label="Footer">{foot}</nav>
 </div></footer>
 </body>
 </html>
 """
-    if path == "/index":
-        f = OUT / "index.html"
-    else:
-        f = OUT / (path.strip("/") + ".html")
+    if path == "/index": f = OUT / "index.html"
+    elif path == "/es": f = OUT / "es" / "index.html"
+    else: f = OUT / (path.strip("/") + ".html")
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(doc)
     return canon
@@ -70,10 +100,14 @@ POPES = [(314, 335), (336, 336.7), (337, 352), (352, 366), (366, 384), (384, 399
 EMPERORS = [(306, 337), (337, 361), (361, 363), (363, 364), (364, 378), (379, 395), (395, 408), (408, 450),
             (450, 457), (457, 474), (474, 480)]
 
+L = {"aria": "Illustration of two Story Streams, Christianity and Rome, on one time scale from 300 to 480: the popes and the emperors as succession lines, writers as bars, and three councils as key events across both",
+     "Christianity": "Christianity", "Rome": "Rome", "s1": "Story Stream 1", "s2": "Story Stream 2", "Popes": "Popes", "Emperors": "Emperors",
+     "Nicaea": "Nicaea", "Constantinople": "Constantinople", "Chalcedon": "Chalcedon", "Athanasius": "Athanasius", "Ambrose": "Ambrose",
+     "Jerome": "Jerome", "Augustine": "Augustine", "Constantine I": "Constantine I", "Theodosius I": "Theodosius I", "Theodosius II": "Theodosius II"}
+
 def streams_svg():
     """Two Story Streams on one time scale, as the app draws them: time left to right."""
-    s = ['<svg viewBox="0 0 720 360" role="img" aria-label="Illustration of two Story Streams, Christianity and Rome, '
-         'on one time scale from 300 to 480: the popes and the emperors as succession lines, writers as bars, and three councils as key events across both">']
+    s = [f'<svg viewBox="0 0 720 360" role="img" aria-label="{L["aria"]}">']
     # ruler
     s.append('<rect x="110" y="8" width="590" height="24" rx="6" fill="var(--band)"/>')
     for yr in range(300, 481, 30):
@@ -82,7 +116,7 @@ def streams_svg():
         anchor, dx = ("end", -4) if yr == 480 else ("start", 4)
         s.append(f'<text x="{x+dx:.0f}" y="25" font-size="12" text-anchor="{anchor}" fill="var(--muted)">{yr}</text>')
     # key events: councils
-    for yr, n, ty in [(325, "Nicaea", 47), (381, "Constantinople", 47), (451, "Chalcedon", 47)]:
+    for yr, n, ty in [(325, L["Nicaea"], 47), (381, L["Constantinople"], 47), (451, L["Chalcedon"], 47)]:
         x = X(yr)
         anchor, dx = ("start", 8)
         s.append(f'<line x1="{x:.0f}" x2="{x:.0f}" y1="40" y2="352" stroke="var(--thread)" stroke-width="2" stroke-dasharray="3 4"/>')
@@ -90,25 +124,25 @@ def streams_svg():
         s.append(f'<text x="{x+dx:.0f}" y="{ty}" font-size="11" text-anchor="{anchor}" fill="var(--ink)">{n} {yr}</text>')
     # stream 1: Christianity
     s.append('<rect x="10" y="58" width="94" height="170" rx="8" fill="var(--wool)"/>')
-    s.append('<text x="20" y="80" font-size="13" font-weight="600" fill="var(--bg)" font-family="Poppins,system-ui,sans-serif">Christianity</text>')
-    s.append('<text x="20" y="96" font-size="11" fill="var(--bg)" opacity=".8">Story Stream 1</text>')
+    s.append(f'<text x="20" y="80" font-size="13" font-weight="600" fill="var(--bg)" font-family="Poppins,system-ui,sans-serif">{L["Christianity"]}</text>')
+    s.append(f'<text x="20" y="96" font-size="11" fill="var(--bg)" opacity=".8">{L["s1"]}</text>')
     s.append('<rect x="110" y="58" width="590" height="170" rx="8" fill="var(--band)" opacity=".6"/>')
-    s.append('<text x="118" y="74" font-size="11" fill="var(--muted)">Popes</text>')
+    s.append(f'<text x="118" y="74" font-size="11" fill="var(--muted)">{L["Popes"]}</text>')
     for i, (a, b) in enumerate(POPES):
         s.append(f'<rect x="{X(a):.1f}" y="80" width="{max(2, X(b)-X(a)-1):.1f}" height="14" fill="var(--wool)" opacity="{0.95 if i % 2 else 0.7}"/>')
-    rows = [("Athanasius", 300, 373, 112), ("Ambrose", 339, 397, 140), ("Jerome", 347, 420, 168), ("Augustine", 354, 430, 196)]
+    rows = [(L["Athanasius"], 300, 373, 112), (L["Ambrose"], 339, 397, 140), (L["Jerome"], 347, 420, 168), (L["Augustine"], 354, 430, 196)]
     for n, a, b, yy in rows:
         s.append(f'<rect x="{X(a):.0f}" y="{yy}" width="{X(b)-X(a):.0f}" height="20" rx="5" fill="var(--wool-2)"/>')
         s.append(f'<text x="{X(a)+6:.0f}" y="{yy+14}" font-size="12" fill="var(--ink)">{n}</text>')
     # stream 2: Rome
     s.append('<rect x="10" y="240" width="94" height="108" rx="8" fill="var(--muted)"/>')
-    s.append('<text x="20" y="262" font-size="13" font-weight="600" fill="var(--bg)" font-family="Poppins,system-ui,sans-serif">Rome</text>')
-    s.append('<text x="20" y="278" font-size="11" fill="var(--bg)" opacity=".8">Story Stream 2</text>')
+    s.append(f'<text x="20" y="262" font-size="13" font-weight="600" fill="var(--bg)" font-family="Poppins,system-ui,sans-serif">{L["Rome"]}</text>')
+    s.append(f'<text x="20" y="278" font-size="11" fill="var(--bg)" opacity=".8">{L["s2"]}</text>')
     s.append('<rect x="110" y="240" width="590" height="108" rx="8" fill="var(--band)" opacity=".6"/>')
-    s.append('<text x="118" y="256" font-size="11" fill="var(--muted)">Emperors</text>')
+    s.append(f'<text x="118" y="256" font-size="11" fill="var(--muted)">{L["Emperors"]}</text>')
     for i, (a, b) in enumerate(EMPERORS):
         s.append(f'<rect x="{X(a):.1f}" y="262" width="{max(2, X(b)-X(a)-1):.1f}" height="14" fill="var(--muted)" opacity="{0.95 if i % 2 else 0.65}"/>')
-    for n, a, yy in [("Constantine I", 306, 298), ("Theodosius I", 379, 298), ("Theodosius II", 408, 322)]:
+    for n, a, yy in [(L["Constantine I"], 306, 298), (L["Theodosius I"], 379, 298), (L["Theodosius II"], 408, 322)]:
         s.append(f'<text x="{X(a):.0f}" y="{yy}" font-size="12" fill="var(--ink)">{n}</text>')
     s.append('</svg>')
     return "".join(s)
