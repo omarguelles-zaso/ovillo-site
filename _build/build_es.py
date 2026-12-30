@@ -186,7 +186,7 @@ use_page("/es/usos/historia-universal", f"App de línea de tiempo de historia un
 </ul>
 <h2>Dónde ocurrió</h2>
 <p>Da a las entradas sus lugares y viajes, pulsa Play y mira cómo el mapa sigue a los años.</p>
-<p>La idea es antigua y probada: mira <a href="/es/aprender/cuadro-sincronologico">la historia del cuadro sincronológico</a> y <a href="/es/aprender/quien-vivio-al-mismo-tiempo">cómo mostrar quién vivió al mismo tiempo</a>.</p>
+<p>La idea es antigua y probada: mira <a href="/es/aprender/cuadro-sincronologico">la historia del cuadro sincronológico</a> y <a href="/es/aprender/quien-vivio-al-mismo-tiempo">cómo mostrar quién vivió al mismo tiempo</a>. O empieza con <a href="/es/aprender/linea-de-tiempo-era-de-los-descubrimientos">la línea de tiempo de la Era de los Descubrimientos</a>.</p>
 """, "Historia universal")
 
 use_page("/es/usos/ensenanza", f"Línea de tiempo de historia para maestros y estudiantes · {APP}",
@@ -229,6 +229,8 @@ GUIDES = [
     ("/es/aprender/cuadro-sincronologico", "¿Qué es un cuadro sincronológico?", "La idea de leer varias historias lado a lado en una sola escala de tiempo, de los cuadros de Joseph Priestley de la década de 1760 al cuadro de siete metros de Adams de 1871."),
     ("/es/aprender/linea-de-tiempo-historia-de-la-iglesia", "Cómo hacer una línea de tiempo de la historia de la Iglesia", "Un método paso a paso para ordenar papas, concilios, emperadores y Padres, de modo que los siglos se puedan leer."),
     ("/es/aprender/quien-vivio-al-mismo-tiempo", "Cómo mostrar quién vivió al mismo tiempo", "Las vidas como barras, el método que usó Priestley en 1765, y cómo usarlo para ver quién pudo conocer a quién."),
+    ("/es/aprender/linea-de-tiempo-era-de-los-descubrimientos", "Línea de tiempo de la Era de los Descubrimientos", "De Ceuta en 1415 a la primera vuelta al mundo en 1522: las fechas clave, y cómo las historias de Portugal y España corren lado a lado."),
+    ("/es/aprender/linea-de-tiempo-de-una-vida", "Cómo hacer la línea de tiempo de una vida", "Nacimiento, cargos, viajes, obras y la historia que los rodea: un método sencillo para una biografía, o para alguien de tu familia."),
 ]
 cards = "".join(f'<a class="card" href="{p}"><h3>{t}</h3><p>{d}</p></a>' for p, t, d in GUIDES)
 urls.append(page("/es/aprender", f"Aprender · Guías de líneas de tiempo e historia · {APP}",
@@ -315,6 +317,59 @@ guide("/es/aprender/quien-vivio-al-mismo-tiempo", f"Cómo mostrar quién vivió 
 <p>La entrada de cada persona guarda su vida y sus cargos. Sus barras están en una sola escala de tiempo, y las etiquetas las agrupan por función, región o tradición. Mira <a href="/es/funciones#story-streams">el gráfico</a>.</p>
 """, [("A Chart of Biography, sobre el cuadro de Priestley de 1765 (History of Information)", "https://historyofinformation.com/detail.php?entryid=2932"),
       ("Priestley's Chart of Biography, University of Oregon", "https://pages.uoregon.edu/infographics/dev/timelineV2/pages/chartofBiography.html")])
+
+guide("/es/aprender/linea-de-tiempo-era-de-los-descubrimientos", f"Línea de tiempo de la Era de los Descubrimientos: fechas clave de 1415 a 1522 · {APP}",
+      "Una línea de tiempo de la Era de los Descubrimientos: Ceuta (1415), Dias en el Cabo (1488), Colón (1492), Tordesillas (1494), Vasco da Gama en la India (1498), Cabral en Brasil (1500) y el viaje de Magallanes y Elcano (1519–1522).",
+      f"""
+<p class="lede">En poco más de un siglo, marinos de Portugal y de España llegaron al extremo sur de África, a América, a la India y al otro lado del mundo. La historia se sigue mejor con los dos reinos lado a lado, en una sola escala de tiempo.</p>
+{SHOT_CHART}
+<h2>Las fechas clave</h2>
+<table>
+  <thead><tr><th>Año</th><th>Hecho</th></tr></thead>
+  <tbody>
+    <tr><td>1394–1460</td><td>El infante Enrique el Navegante, que impulsó los primeros viajes portugueses a lo largo de África.</td></tr>
+    <tr><td>1415</td><td>Portugal toma Ceuta, en el norte de África, y comienza su avance hacia el sur por la costa.</td></tr>
+    <tr><td>1488</td><td>Bartolomeu Dias dobla el cabo de Buena Esperanza.</td></tr>
+    <tr><td>1492</td><td>Colón zarpa de Palos por cuenta de Castilla en agosto, y llega al Caribe en octubre.</td></tr>
+    <tr><td>1494</td><td>El Tratado de Tordesillas reparte las tierras recién halladas entre Castilla y Portugal.</td></tr>
+    <tr><td>1498</td><td>Vasco da Gama llega a Calicut, en la India, por mar rodeando África.</td></tr>
+    <tr><td>1500</td><td>Pedro Álvares Cabral llega a Brasil en abril.</td></tr>
+    <tr><td>1507</td><td>El mapamundi de Waldseemüller llama "América" al nuevo continente.</td></tr>
+    <tr><td>1519–1522</td><td>La expedición de Magallanes y Elcano da la vuelta al mundo. Magallanes muere en Mactán en 1521; la nao <em>Victoria</em> vuelve a España en septiembre de 1522.</td></tr>
+  </tbody>
+</table>
+<h2>Por qué ayuda verlo lado a lado</h2>
+<p>Leídas como dos historias separadas, la ruta de Portugal alrededor de África y la ruta de España hacia el oeste parecen no tener relación. En una sola escala de tiempo se ve la carrera: Dias llega al Cabo cuatro años antes de que zarpe Colón, Tordesillas llega dos años después de Colón, y Vasco da Gama alcanza la India seis años después que él. Los reyes de cada carril muestran quién envió a quién.</p>
+<h2>Haz la tuya</h2>
+<ol class="steps">
+  <li><strong>Da a cada reino su propia línea</strong> de gobernantes: los reyes de Portugal, los monarcas de España.</li>
+  <li><strong>Pon a los exploradores en un carril</strong>, para que sus carreras se alineen con los reyes que los enviaron.</li>
+  <li><strong>Agrega cada viaje como una entrada</strong> con sus lugares en orden, y reprodúcelo en el mapa.</li>
+  <li><strong>Marca los tratados como eventos clave</strong>, que cruzan todo el gráfico.</li>
+</ol>
+<p>{APP} trae esta línea de tiempo como ejemplo: ábrela desde la pantalla de inicio y obtienes una copia tuya para explorar y cambiar (la app está en inglés por ahora).</p>
+""", [("Age of Discovery, Wikipedia", "https://en.wikipedia.org/wiki/Age_of_Discovery"),
+      ("Treaty of Tordesillas, Wikipedia", "https://en.wikipedia.org/wiki/Treaty_of_Tordesillas"),
+      ("Magellan expedition, Wikipedia", "https://en.wikipedia.org/wiki/Magellan_expedition")])
+
+guide("/es/aprender/linea-de-tiempo-de-una-vida", f"Cómo hacer la línea de tiempo de una vida (línea de tiempo biográfica) · {APP}",
+      "Un método sencillo para la línea de tiempo de la vida de una persona: sus fechas, los cargos que tuvo, sus viajes y obras, la gente a su alrededor y la historia de su época.",
+      f"""
+<p class="lede">Una vida se entiende mejor como dibujo que como lista de fechas. Una línea de tiempo muestra cuánto duró cada parte, qué se superpuso y qué pasaba en el mundo alrededor.</p>
+<h2>Qué incluir</h2>
+<ul>
+  <li><strong>La vida misma:</strong> nacimiento y muerte, con "c." cuando una fecha es incierta.</li>
+  <li><strong>Cargos y papeles:</strong> los años en que alguien fue obispo, rey, maestro o director.</li>
+  <li><strong>Momentos dentro de la vida:</strong> un libro escrito, un viaje iniciado, un matrimonio. En {APP} son hitos (<strong>milestones</strong>) dentro de la entrada de la persona.</li>
+  <li><strong>Lugares:</strong> dónde nació, vivió y viajó, en orden, para poder reproducir el viaje en el mapa.</li>
+  <li><strong>La gente a su alrededor:</strong> maestros, alumnos, rivales y mecenas, cada uno vinculado con su papel.</li>
+  <li><strong>Fuentes:</strong> de dónde sale cada fecha.</li>
+</ul>
+<h2>Después, agrega el mundo alrededor</h2>
+<p>Una vida tiene sentido frente a su época. Agrega algunos eventos clave del tiempo, como una guerra, un concilio o un invento, y los periodos en que cae. Ver que Agustín escribió <em>La ciudad de Dios</em> después del saqueo de Roma del 410 dice más que cualquiera de las dos fechas por separado.</p>
+<h2>En {APP}</h2>
+<p>New Timeline ofrece una plantilla para una vida. La entrada de cada persona guarda su vida, sus cargos y sus hitos, y un estudio puede reunir a la gente a su alrededor. Para tu propia familia, mira lo que viene en <a href="/es/usos/historia-familiar">historia familiar</a>.</p>
+""", [("Joseph Priestley's Chart of Biography, una de las primeras líneas de tiempo de vidas (University of Oregon)", "https://pages.uoregon.edu/infographics/dev/timelineV2/pages/chartofBiography.html")])
 
 # ───────────── Soporte ─────────────
 support = f"""

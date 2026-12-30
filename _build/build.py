@@ -23,6 +23,8 @@ ALT = {"/index": "/es", "/features": "/es/funciones", "/uses": "/es/usos",
        "/learn": "/es/aprender", "/learn/synchronological-chart": "/es/aprender/cuadro-sincronologico",
        "/learn/church-history-timeline": "/es/aprender/linea-de-tiempo-historia-de-la-iglesia",
        "/learn/who-lived-at-the-same-time": "/es/aprender/quien-vivio-al-mismo-tiempo",
+       "/learn/age-of-exploration-timeline": "/es/aprender/linea-de-tiempo-era-de-los-descubrimientos",
+       "/learn/timeline-of-a-life": "/es/aprender/linea-de-tiempo-de-una-vida",
        "/support": "/es/soporte", "/privacy": "/es/privacidad", "/404": None}
 ALT_BACK = {v: k for k, v in ALT.items() if v}
 
@@ -353,7 +355,7 @@ use_page("/uses/world-history", f"World history timeline app · kingdoms and emp
 </ul>
 <h2>Where it happened</h2>
 <p>Give entries their places and journeys, press Play, and watch the map follow the years.</p>
-<p>The idea is old and proven: see <a href="/learn/synchronological-chart">the history of the synchronological chart</a>, and <a href="/learn/who-lived-at-the-same-time">how to show who lived at the same time</a>.</p>
+<p>The idea is old and proven: see <a href="/learn/synchronological-chart">the history of the synchronological chart</a>, and <a href="/learn/who-lived-at-the-same-time">how to show who lived at the same time</a>. Or start with <a href="/learn/age-of-exploration-timeline">a timeline of the Age of Exploration</a>.</p>
 """, "World history")
 
 use_page("/uses/teaching", f"History timeline for teachers and students · {APP}",
@@ -395,6 +397,8 @@ GUIDES = [
     ("/learn/synchronological-chart", "What is a synchronological chart?", "The idea of reading histories side by side on one time scale, from Joseph Priestley's charts of the 1760s to Adams' 23-foot chart of 1871."),
     ("/learn/church-history-timeline", "How to make a church history timeline", "A step-by-step way to lay out popes, councils, emperors and the Fathers so the centuries stay readable."),
     ("/learn/who-lived-at-the-same-time", "How to show who lived at the same time", "Life spans as bars, the method Priestley used in 1765, and how to use it to see who could have met whom."),
+    ("/learn/age-of-exploration-timeline", "A timeline of the Age of Exploration", "From Ceuta in 1415 to the first voyage around the world in 1522: the key dates, and how Portugal's and Spain's stories run side by side."),
+    ("/learn/timeline-of-a-life", "How to make a timeline of a person's life", "Birth, offices, journeys, works and the history around them: a simple method for a biography, or for someone in your family."),
 ]
 cards = "".join(f'<a class="card" href="{p}"><h3>{t}</h3><p>{d}</p></a>' for p, t, d in GUIDES)
 urls.append(page("/learn", f"Learn · Guides to timelines and history · {APP}",
@@ -481,6 +485,59 @@ guide("/learn/who-lived-at-the-same-time", f"How to show who lived at the same t
 <p>Each person's entry holds their life and their offices. Their bars sit on one time scale, and labels group them by role, region or tradition. See <a href="/features#story-streams">the chart</a>.</p>
 """, [("A Chart of Biography, about Priestley's 1765 chart (History of Information)", "https://historyofinformation.com/detail.php?entryid=2932"),
       ("Priestley's Chart of Biography, University of Oregon", "https://pages.uoregon.edu/infographics/dev/timelineV2/pages/chartofBiography.html")])
+
+guide("/learn/age-of-exploration-timeline", f"Age of Exploration timeline: key dates from 1415 to 1522 · {APP}",
+      "A timeline of the Age of Exploration: Ceuta (1415), Dias at the Cape (1488), Columbus (1492), Tordesillas (1494), da Gama in India (1498), Cabral in Brazil (1500) and the Magellan–Elcano voyage (1519–1522).",
+      f"""
+<p class="lede">In just over a century, sailors from Portugal and Spain reached Africa's southern tip, the Americas, India and the far side of the world. The story is easiest to follow with the two kingdoms side by side, on one time scale.</p>
+{SHOT_CHART}
+<h2>The key dates</h2>
+<table>
+  <thead><tr><th>Year</th><th>Event</th></tr></thead>
+  <tbody>
+    <tr><td>1394–1460</td><td>Prince Henry the Navigator, who sponsored the early Portuguese voyages along Africa.</td></tr>
+    <tr><td>1415</td><td>Portugal captures Ceuta, in North Africa, and begins its push south along the coast.</td></tr>
+    <tr><td>1488</td><td>Bartolomeu Dias rounds the Cape of Good Hope.</td></tr>
+    <tr><td>1492</td><td>Columbus sails from Palos for Spain in August, and reaches the Caribbean in October.</td></tr>
+    <tr><td>1494</td><td>The Treaty of Tordesillas divides the newly found lands between Spain and Portugal.</td></tr>
+    <tr><td>1498</td><td>Vasco da Gama reaches Calicut, in India, by sea around Africa.</td></tr>
+    <tr><td>1500</td><td>Pedro Álvares Cabral reaches Brazil in April.</td></tr>
+    <tr><td>1507</td><td>Waldseemüller's world map names the new continent "America".</td></tr>
+    <tr><td>1519–1522</td><td>The Magellan–Elcano expedition sails around the world. Magellan is killed at Mactan in 1521; the <em>Victoria</em> returns to Spain in September 1522.</td></tr>
+  </tbody>
+</table>
+<h2>Why side by side helps</h2>
+<p>Read as two separate stories, Portugal's route around Africa and Spain's route west seem unrelated. On one time scale you see the race: Dias reaches the Cape four years before Columbus sails, Tordesillas comes two years after Columbus, and da Gama reaches India six years after him. The kings and queens in each lane show who sent whom.</p>
+<h2>Making your own</h2>
+<ol class="steps">
+  <li><strong>Give each kingdom its own line</strong> of rulers: the Kings of Portugal, the Monarchs of Spain.</li>
+  <li><strong>Put the explorers in a lane</strong>, so their careers line up with the kings who sent them.</li>
+  <li><strong>Add each voyage as an entry</strong> with its places in order, and play it on the map.</li>
+  <li><strong>Mark the treaties as key events</strong>, drawn across the whole chart.</li>
+</ol>
+<p>{APP} comes with this timeline as an example: open it from Home and you get a copy of your own to explore and change.</p>
+""", [("Age of Discovery, Wikipedia", "https://en.wikipedia.org/wiki/Age_of_Discovery"),
+      ("Treaty of Tordesillas, Wikipedia", "https://en.wikipedia.org/wiki/Treaty_of_Tordesillas"),
+      ("Magellan expedition, Wikipedia", "https://en.wikipedia.org/wiki/Magellan_expedition")])
+
+guide("/learn/timeline-of-a-life", f"How to make a timeline of a person's life (a biography timeline) · {APP}",
+      "A simple method for a timeline of one person's life: their dates, the offices they held, their journeys and works, the people around them, and the history of their time.",
+      f"""
+<p class="lede">A life is easier to understand as a picture than as a list of dates. A timeline shows how long each part of it lasted, what overlapped, and what was happening in the world around it.</p>
+<h2>What to put in</h2>
+<ul>
+  <li><strong>The life itself:</strong> birth and death, with "c." where a date is uncertain.</li>
+  <li><strong>Offices and roles:</strong> the years someone was a bishop, a king, a teacher or a director.</li>
+  <li><strong>Moments inside the life:</strong> a book written, a journey begun, a marriage. In {APP} these are milestones inside the person's entry.</li>
+  <li><strong>Places:</strong> where they were born, lived and travelled, in order, so the journey can be played on the map.</li>
+  <li><strong>People around them:</strong> teachers, students, rivals and patrons, each linked with their role.</li>
+  <li><strong>Sources:</strong> where each date comes from.</li>
+</ul>
+<h2>Then add the world around it</h2>
+<p>A life makes sense against its time. Add a few key events of the age, such as a war, a council or an invention, and the periods it falls in. Seeing that Augustine wrote <em>The City of God</em> after the sack of Rome in 410 says more than either date alone.</p>
+<h2>In {APP}</h2>
+<p>New Timeline offers a template for a life. Each person's entry holds their life, their offices and their milestones, and a study can gather the people around them. For your own family, see what's planned for <a href="/uses/family-history">family history</a>.</p>
+""", [("Joseph Priestley's Chart of Biography, an early timeline of lives (University of Oregon)", "https://pages.uoregon.edu/infographics/dev/timelineV2/pages/chartofBiography.html")])
 
 # ───────────── Support ─────────────
 support = f"""
